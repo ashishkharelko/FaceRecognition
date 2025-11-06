@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Face Login for Attendance</h2>
+{% if result %}
+    <div class="alert alert-info">{{ result }}</div>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="empcode" class="form-label">Employee Code</label>
+        <input type="text" class="form-control" id="empcode" name="empcode" required>
+    </div>
+    <button type="submit" name="action" value="checkin" class="btn btn-success">Check In</button>
+    <button type="submit" name="action" value="checkout" class="btn btn-warning">Check Out</button>
+</form>
+<p>Note: Ensure your webcam is accessible. Face recognition will run on submit.</p>
+{% endblock %}
